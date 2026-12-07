@@ -239,17 +239,13 @@ html[data-theme="dark"] .report-summary b{color:#e4edf5}
 .chart-legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:0 0 8px 42px;color:var(--muted);font-size:10px}
 .chart-legend span{display:inline-flex;align-items:center;gap:6px}
 .chart-legend i{display:inline-block;width:14px;height:3px;border-radius:4px;background:#3978c8}
-.chart-legend .legend-drain{height:0;background:transparent;border-top:2px dashed #d05a50;border-radius:0}
-.chart-legend .legend-refill{height:0;background:transparent;border-top:2px dashed #168f89;border-radius:0}
-.live-chart .series-volume{fill:none;stroke:#3978c8;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.chart-legend .legend-drain{height:3px;background:#d05a50;border:0;border-radius:4px}
+.chart-legend .legend-refill{height:3px;background:#168f89;border:0;border-radius:4px}
+.live-chart .series-segment{fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.live-chart .series-volume{stroke:#3978c8}
+.live-chart .series-drain{stroke:#d05a50}
+.live-chart .series-refill{stroke:#168f89}
 .live-chart .chart-dot-volume{fill:#3978c8;stroke:var(--white);stroke-width:2}
-.live-chart .event-marker{stroke-width:1.5;stroke-dasharray:4 4;opacity:.7}
-.live-chart .event-marker.event-drain{stroke:#d05a50}
-.live-chart .event-marker.event-refill{stroke:#168f89}
-.live-chart .event-point.event-drain{fill:#d05a50;stroke:var(--white);stroke-width:2}
-.live-chart .event-point.event-refill{fill:#168f89;stroke:var(--white);stroke-width:2}
-.live-chart .event-point.event-other{fill:#c28a35;stroke:var(--white);stroke-width:2}
-.live-chart .event-marker.event-other{stroke:#c28a35}
 .report-action-status{align-self:center;min-height:26px;display:inline-flex;align-items:center}
 
 
@@ -263,7 +259,6 @@ html[data-theme="dark"] .report-summary b{color:#e4edf5}
 .live-chart .chart-y-label,.live-chart .chart-x-label{font:12px Inter,Arial;fill:#64748b}
 .live-chart .chart-axis-title{font:700 12px Inter,Arial;fill:#526579}
 .live-chart .chart-data-point{fill:#3978c8;stroke:var(--white);stroke-width:1.5}
-.live-chart .event-marker{stroke-width:1.6;stroke-dasharray:4 4;opacity:.75}
 html[data-theme="dark"] .live-chart .chart-y-label,html[data-theme="dark"] .live-chart .chart-x-label,html[data-theme="dark"] .live-chart .chart-axis-title{fill:#a9bac9}
 .report-period-label{font-size:11px;color:var(--muted);margin:5px 0 0}
 .report-controls{align-items:flex-end}

@@ -181,13 +181,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (max <= min) { min=Math.max(0,min-.5); max=Math.min(10,max+1); }
     const x = i => padL + (rows.length === 1 ? (width-padL-padR)/2 : i*(width-padL-padR)/(rows.length-1));
     const y = v => padT + (max-v)*(height-padT-padB)/(max-min);
-    const points = rows.map((r,i)=>`${x(i).toFixed(1)},${y(Number(r.total)||0).toFixed(1)}`).join(' ');
     const grids = [0,1,2,3,4].map(i=>{const yy=padT+i*(height-padT-padB)/4;const val=max-i*(max-min)/4;return `<line class="chart-grid" x1="${padL}" y1="${yy}" x2="${width-padR}" y2="${yy}"/><text class="chart-y-label" x="${padL-10}" y="${yy+4}" text-anchor="end">${fmtNum(val,1)}</text>`;}).join('');
-    const markers = rows.map((r,i)=>(r.eventType==='drain'||r.eventType==='refill') && /начат|завершён/.test(r.event||'')?`<line class="event-marker ${r.eventType==='drain'?'event-drain':'event-refill'}" x1="${x(i)}" y1="${padT}" x2="${x(i)}" y2="${height-padB}"/><circle class="event-point ${r.eventType==='drain'?'event-drain':'event-refill'}" cx="${x(i)}" cy="${y(Number(r.total)||0)}" r="4"><title>${fmtTime(r.timestamp)} — ${r.event||''} — ${fmtNum(r.total,2)} л</title></circle>`:'').join('');
+    // Each adjacent pair is one continuous part of the same volume curve:
+    // rising values are refill-green, falling values are drain-red, unchanged values stay blue.
+    const segments = rows.slice(1).map((r,i)=>{
+      const previous = rows[i];
+      const previousVolume = Number(previous.total)||0;
+      const currentVolume = Number(r.total)||0;
+      const colorClass = currentVolume > previousVolume ? 'series-refill' : currentVolume < previousVolume ? 'series-drain' : 'series-volume';
+      return `<line class="series-segment ${colorClass}" x1="${x(i).toFixed(1)}" y1="${y(previousVolume).toFixed(1)}" x2="${x(i+1).toFixed(1)}" y2="${y(currentVolume).toFixed(1)}"><title>${fmtTime(r.timestamp)} · ${fmtNum(previousVolume,2)} → ${fmtNum(currentVolume,2)} л</title></line>`;
+    }).join('');
     const ticks=[0,Math.floor((rows.length-1)/2),rows.length-1].filter((v,i,a)=>a.indexOf(v)===i);
     const xLabels=ticks.map(i=>`<text class="chart-x-label" x="${x(i)}" y="${height-25}" text-anchor="${i===0?'start':i===rows.length-1?'end':'middle'}">${new Date(rows[i].timestamp).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</text>`).join('');
     const dots=rows.map((r,i)=>`<circle class="chart-data-point" cx="${x(i)}" cy="${y(Number(r.total)||0)}" r="2.5"><title>${fmtTime(r.timestamp)} · ${fmtNum(r.total,2)} л</title></circle>`).join('');
-    return `<div class="chart-legend"><span><i class="legend-volume"></i>Уровень топлива (расчётный объём), л</span><span><i class="legend-drain"></i>Слив</span><span><i class="legend-refill"></i>Долив</span></div><svg class="live-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="График объёма топлива в литрах по времени"><text class="chart-axis-title" x="${padL}" y="13">Объём, л</text>${grids}<polyline class="series-volume" points="${points}"/>${markers}${dots}${xLabels}<text class="chart-axis-title" x="${width-padR}" y="${height-5}" text-anchor="end">Время измерения</text></svg>`;
+    return `<div class="chart-legend"><span><i class="legend-volume"></i>Уровень топлива (расчётный объём), л</span><span><i class="legend-drain"></i>Слив</span><span><i class="legend-refill"></i>Долив</span></div><svg class="live-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="График объёма топлива в литрах по времени"><text class="chart-axis-title" x="${padL}" y="13">Объём, л</text>${grids}${segments}${dots}${xLabels}<text class="chart-axis-title" x="${width-padR}" y="${height-5}" text-anchor="end">Время измерения</text></svg>`;
   }
 
   function renderHome(records) {
