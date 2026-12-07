@@ -239,8 +239,8 @@ html[data-theme="dark"] .report-summary b{color:#e4edf5}
 .chart-legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:0 0 8px 42px;color:var(--muted);font-size:10px}
 .chart-legend span{display:inline-flex;align-items:center;gap:6px}
 .chart-legend i{display:inline-block;width:14px;height:3px;border-radius:4px;background:#3978c8}
-.chart-legend .legend-drain{background:#d05a50}
-.chart-legend .legend-refill{background:#168f89}
+.chart-legend .legend-drain{height:0;background:transparent;border-top:2px dashed #d05a50;border-radius:0}
+.chart-legend .legend-refill{height:0;background:transparent;border-top:2px dashed #168f89;border-radius:0}
 .live-chart .series-volume{fill:none;stroke:#3978c8;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .live-chart .chart-dot-volume{fill:#3978c8;stroke:var(--white);stroke-width:2}
 .live-chart .event-marker{stroke-width:1.5;stroke-dasharray:4 4;opacity:.7}
